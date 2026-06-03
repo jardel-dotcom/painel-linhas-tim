@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRMobile · Linhas TIM — Painel de Controle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tim-blue:#004BA0; --tim-blue-deep:#002B5C; --tim-blue-bright:#0072CE;
+  --tim-magenta:#E5006D; --tim-magenta-soft:#ff3d93;
+  --brm-green:#13C296; --brm-dark:#0A1A2F;
+  --ink:#0c1726; --muted:#5b6b80; --line:#e3e9f2; --bg:#f4f7fb; --card:#ffffff;
+  --ok:#13a36b; --warn:#e6a100; --bad:#d8385a;
+  --shadow:0 1px 3px rgba(10,26,47,.06),0 10px 30px rgba(10,26,47,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);
+  background-image:radial-gradient(circle at 12% -5%,rgba(0,114,206,.10),transparent 40%),radial-gradient(circle at 95% 0%,rgba(229,0,109,.08),transparent 35%);
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:0 22px 60px}
+
+/* HEADER */
+header{background:linear-gradient(105deg,var(--tim-blue-deep) 0%,var(--tim-blue) 52%,var(--tim-blue-bright) 100%);
+  color:#fff;border-radius:0 0 26px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-40px;width:320px;height:320px;
+  background:radial-gradient(circle,rgba(229,0,109,.5),transparent 62%);filter:blur(8px)}
+.head-inner{max-width:1320px;margin:0 auto;padding:26px 22px 30px;position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.brand{display:flex;align-items:center;gap:18px}
+.logo-tim{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--tim-blue);
+  font-family:'Sora',sans-serif;font-weight:800;font-size:26px;letter-spacing:.5px;
+  width:74px;height:54px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.18);position:relative}
+.logo-tim::after{content:"";position:absolute;right:7px;bottom:7px;width:12px;height:4px;background:var(--tim-magenta);border-radius:2px}
+.sep{width:1px;height:42px;background:rgba(255,255,255,.35)}
+.logo-brm{font-family:'Sora',sans-serif;font-weight:700;font-size:21px;letter-spacing:.3px;color:#fff;line-height:1}
+.logo-brm b{color:var(--brm-green)}
+.logo-brm span{display:block;font-family:'IBM Plex Sans';font-weight:400;font-size:11px;letter-spacing:2.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:3px}
+.head-title{text-align:right}
+.head-title h1{font-family:'Sora',sans-serif;font-weight:700;font-size:19px;letter-spacing:.2px}
+.head-title p{font-size:12.5px;color:rgba(255,255,255,.78);margin-top:2px;letter-spacing:.3px}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:-26px auto 22px;position:relative;z-index:5;max-width:1320px;padding:0 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;box-shadow:var(--shadow);cursor:pointer;transition:.18s;border-top:3px solid var(--c,var(--tim-blue))}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(10,26,47,.13)}
+.kpi.active{outline:2px solid var(--c);outline-offset:1px}
+.kpi .n{font-family:'Sora';font-weight:700;font-size:25px;line-height:1;color:var(--c,var(--ink))}
+.kpi .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:7px;font-weight:600}
+
+/* FILTER BAR */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 18px 8px}
+.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:16px}
+.fld label{display:block;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fld input,.fld select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;color:var(--ink);background:#fbfcfe;transition:.15s}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--tim-blue-bright);background:#fff;box-shadow:0 0 0 3px rgba(0,114,206,.12)}
+.daterow{display:flex;gap:8px;align-items:center}
+.daterow span{color:var(--muted);font-size:12px}
+.quick{display:flex;flex-wrap:wrap;gap:7px;padding:14px 2px 6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:.15s;font-family:inherit}
+.chip:hover{border-color:var(--tim-blue-bright);color:var(--tim-blue)}
+.chip.on{background:var(--tim-blue);border-color:var(--tim-blue);color:#fff}
+.chip.danger.on{background:var(--bad);border-color:var(--bad)}
+.chip.warn.on{background:var(--warn);border-color:var(--warn)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px;flex-wrap:wrap}
+.count{font-size:14px;color:var(--muted)}
+.count b{color:var(--ink);font-family:'Sora';font-weight:700;font-size:17px}
+.actions{display:flex;gap:9px}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 15px;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--tim-blue-bright);color:var(--tim-blue)}
+.btn.primary{background:var(--brm-green);border-color:var(--brm-green);color:#04231a}
+.btn.primary:hover{filter:brightness(1.05);color:#04231a}
+.btn.ghost{background:transparent}
+
+/* TABLE */
+.tablewrap{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
+.scroller{overflow:auto;max-height:65vh}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{position:sticky;top:0;background:var(--tim-blue-deep);color:#fff;text-align:left;padding:13px 14px;font-weight:600;font-size:12px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none;z-index:3}
+thead th:hover{background:var(--tim-blue)}
+thead th .ar{opacity:.5;font-size:10px;margin-left:4px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:hover{background:#f3f8ff}
+.mono{font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.3px}
+.iccid{color:var(--muted);font-size:12px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.b-DISPONIVEL{background:#e3f6ee;color:#0a7d52}
+.b-EMLOCACAO{background:#e2efff;color:#0a55b3}
+.b-CORPORATIVO{background:#efe7ff;color:#5b34c7}
+.b-INATIVO{background:#eef1f5;color:#5b6b80}
+.b-SINISTRADO{background:#ffe6ee;color:#c01f53}
+.b-SEMCADASTRO{background:#fff3da;color:#9a6800}
+.b-none{background:#f0f2f6;color:#9aa7b8}
+.vig-exp{color:var(--bad);font-weight:700}
+.vig-soon{color:var(--warn);font-weight:700}
+.vig-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.empty{padding:60px;text-align:center;color:var(--muted)}
+.foot{margin-top:22px;text-align:center;font-size:12px;color:var(--muted)}
+.foot b{color:var(--tim-blue)}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.filters{grid-template-columns:1fr 1fr}.head-title{display:none}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="logo-tim">TIM</div>
+      <div class="sep"></div>
+      <div class="logo-brm">BR<b>Mobile</b><span>Gestão de Linhas</span></div>
+    </div>
+    <div class="head-title">
+      <h1>Painel de Linhas Móveis · TIM</h1>
+      <p>Filtre por status, contrato e vigência</p>
+    </div>
+  </div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="wrap">
+  <div class="panel">
+    <div class="filters">
+      <div class="fld">
+        <label>Busca (telefone / ICCID / contrato)</label>
+        <input type="text" id="q" placeholder="Digite para buscar...">
+      </div>
+      <div class="fld">
+        <label>Status</label>
+        <select id="fstatus"><option value="">Todos os status</option></select>
+      </div>
+      <div class="fld">
+        <label>Contrato</label>
+        <select id="fcontrato"><option value="">Todos os contratos</option></select>
+      </div>
+      <div class="fld">
+        <label>Vigência (intervalo)</label>
+        <div class="daterow">
+          <input type="date" id="vde"><span>até</span><input type="date" id="vate">
+        </div>
+      </div>
+    </div>
+    <div class="quick" id="quick">
+      <span style="font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:4px">Vigência rápida:</span>
+      <button class="chip danger" data-v="venc">Vencidas</button>
+      <button class="chip warn" data-v="30">Vence em 30 dias</button>
+      <button class="chip warn" data-v="60">Vence em 60 dias</button>
+      <button class="chip" data-v="90">Vence em 90 dias</button>
+      <button class="chip" data-v="ano">Este ano</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="count"><b id="cnt">0</b> linhas exibidas <span id="oftotal" style="color:var(--muted)"></span></div>
+    <div class="actions">
+      <button class="btn ghost" id="clear">Limpar filtros</button>
+      <span id="statuspill" style="display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:600;background:#eef1f5;color:#5b6b80">● aguardando…</span>
+      <button class="btn" id="refresh">↻ Atualizar agora</button>
+      <button class="btn primary" id="csv">⤓ Exportar CSV</button>
+    </div>
+  </div>
+
+  <div class="tablewrap">
+    <div class="scroller">
+      <table>
+        <thead><tr>
+          <th data-k="telefone">Telefone<span class="ar"></span></th>
+          <th data-k="iccid">ICCID<span class="ar"></span></th>
+          <th data-k="plano">Plano<span class="ar"></span></th>
+          <th data-k="status">Status<span class="ar"></span></th>
+          <th data-k="contrato">Contrato<span class="ar"></span></th>
+          <th data-k="vigencia">Vigência<span class="ar"></span></th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none">Nenhuma linha encontrada com os filtros atuais.</div>
+    </div>
+  </div>
+
+  <div class="foot">Base unificada <b>BRMobile × TIM</b> · <span id="total"></span> linhas · atualização: <b id="stamp">—</b> · <i>logos estilizados (placeholder de marca)</i></div>
+</div>
+
+<script>
+/* ============================================================
+   ATUALIZAÇÃO AUTOMÁTICA — cole a URL do CSV publicado do Google Sheets
+   (Arquivo > Compartilhar > Publicar na Web > aba "Telefones x ICCID" > CSV)
+   Vazio = usa o snapshot embutido abaixo.
+   ============================================================ */
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSbyuepuv0ZiU9jGYipHAUS2zUP9zT9fxZrO7B9Rm8mFAvl_euR8kvWDAG5ctmlfw/pub?output=csv";
+const AUTO_REFRESH_MIN = 2;    // re-busca a cada N min (0 desliga)
+/* ============================================================ */
+
+const _now=new Date();
+const HOJE=new Date(_now.getFullYear(),_now.getMonth(),_now.getDate());
+const FALLBACK = []; /* dados removidos da versao hospedada: carregam ao vivo do CSV */
+let DADOS = FALLBACK.slice();
+
+const $=s=>document.querySelector(s);
+const statusCfg={
+ 'EM LOCAÇÃO':{cls:'b-EMLOCACAO',c:'#0a55b3'},'DISPONIVEL':{cls:'b-DISPONIVEL',c:'#0a7d52'},
+ 'CORPORATIVO':{cls:'b-CORPORATIVO',c:'#5b34c7'},'SINISTRADO':{cls:'b-SINISTRADO',c:'#c01f53'},
+ 'INATIVO':{cls:'b-INATIVO',c:'#5b6b80'},'SEM CADASTRO':{cls:'b-SEMCADASTRO',c:'#9a6800'}};
+const kpiOrder=['EM LOCAÇÃO','DISPONIVEL','CORPORATIVO','SINISTRADO','INATIVO','SEM CADASTRO'];
+function badge(s){if(!s)return '<span class="badge b-none">—</span>';const cf=statusCfg[s]||{cls:'b-none'};return `<span class="badge ${cf.cls}">${s}</span>`;}
+function fmtDate(iso){if(!iso)return '';const p=iso.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:iso;}
+function daysTo(iso){if(!iso)return null;const dt=new Date(iso+'T00:00:00');return isNaN(dt)?null:Math.round((dt-HOJE)/86400000);}
+
+let sortK='vigencia',sortDir=1,quickV=null;
+
+/* ---------- CSV ---------- */
+function parseCSV(text){const rows=[];let row=[],cur='',q=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(q){if(ch=='"'){if(text[i+1]=='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+  else{if(ch=='"')q=true;else if(ch==','){row.push(cur);cur='';}
+   else if(ch=='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+   else if(ch=='\r'){}else cur+=ch;}}
+ if(cur!==''||row.length){row.push(cur);rows.push(row);}return rows;}
+function digits(s){return(s||'').replace(/[^0-9]/g,'');}
+function toISO(s){if(!s)return '';s=String(s).trim();let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;
+ m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ const d=new Date(s);return isNaN(d)?'':d.toISOString().slice(0,10);}
+function mapRows(rows){let h=-1;for(let i=0;i<rows.length;i++){if((rows[i][0]||'').trim().toUpperCase()==='TELEFONE'){h=i;break;}}if(h<0)h=0;
+ const out=[];for(let i=h+1;i<rows.length;i++){const r=rows[i];if(!r||digits(r[0])==='')continue;
+  out.push({telefone:digits(r[0]),iccid:digits(r[1]),status_tim:(r[2]||'').trim(),plano:(r[3]||'').trim(),
+   vigencia:toISO(r[4]||''),fisico:(r[5]||'').trim(),eloca:(r[6]||'').trim(),status:(r[7]||'').trim(),contrato:(r[8]||'').trim()});}
+ return out;}
+
+/* ---------- UI data-dependentes ---------- */
+function refreshKpis(){const counts={};DADOS.forEach(r=>{const s=r.status||'(sem)';counts[s]=(counts[s]||0)+1;});
+ $('#kpis').innerHTML=`<div class="kpi" data-s="" style="--c:var(--tim-blue)"><div class="n">${DADOS.length}</div><div class="l">Total de linhas</div></div>`+
+  kpiOrder.map(s=>{const cf=statusCfg[s]||{c:'#5b6b80'};return `<div class="kpi" data-s="${s}" style="--c:${cf.c}"><div class="n">${counts[s]||0}</div><div class="l">${s}</div></div>`;}).join('');}
+function refreshSelects(){const cur=$('#fstatus').value;const statuses=[...new Set(DADOS.map(r=>r.status).filter(Boolean))].sort();
+ $('#fstatus').innerHTML='<option value="">Todos os status</option>'+statuses.map(s=>`<option>${s}</option>`).join('');$('#fstatus').value=cur;
+ const curc=$('#fcontrato').value;const contratos=[...new Set(DADOS.map(r=>r.contrato).filter(Boolean))].sort();
+ $('#fcontrato').innerHTML='<option value="">Todos os contratos ('+contratos.length+')</option>'+contratos.map(c=>`<option>${c}</option>`).join('');$('#fcontrato').value=curc;
+ $('#total').textContent=DADOS.length;$('#oftotal').textContent='de '+DADOS.length;}
+
+function passQuick(r){if(!quickV)return true;const d=daysTo(r.vigencia);
+ if(quickV==='ano')return r.vigencia&&r.vigencia.slice(0,4)===String(HOJE.getFullYear());
+ if(d===null)return false;
+ if(quickV==='venc')return d<0;if(quickV==='30')return d>=0&&d<=30;if(quickV==='60')return d>=0&&d<=60;if(quickV==='90')return d>=0&&d<=90;return true;}
+function filtered(){const q=$('#q').value.trim().toLowerCase(),fs=$('#fstatus').value,fc=$('#fcontrato').value,vde=$('#vde').value,vate=$('#vate').value;
+ return DADOS.filter(r=>{if(q&&!(r.telefone+' '+r.iccid+' '+r.contrato).toLowerCase().includes(q))return false;
+  if(fs&&r.status!==fs)return false;if(fc&&r.contrato!==fc)return false;
+  if(vde&&(!r.vigencia||r.vigencia<vde))return false;if(vate&&(!r.vigencia||r.vigencia>vate))return false;
+  return passQuick(r);});}
+function render(){let rows=filtered();rows.sort((a,b)=>{let x=a[sortK]||'',y=b[sortK]||'';return x<y?-sortDir:x>y?sortDir:0;});
+ $('#cnt').textContent=rows.length;const tb=$('#tb');
+ if(!rows.length){tb.innerHTML='';$('#empty').style.display='block';return;}$('#empty').style.display='none';
+ tb.innerHTML=rows.map(r=>{const d=daysTo(r.vigencia);let vcls='',dot='';
+  if(d!==null){if(d<0){vcls='vig-exp';dot='<span class="vig-dot" style="background:var(--bad)"></span>';}
+   else if(d<=60){vcls='vig-soon';dot='<span class="vig-dot" style="background:var(--warn)"></span>';}
+   else dot='<span class="vig-dot" style="background:var(--ok)"></span>';}
+  return `<tr><td class="mono">${r.telefone}</td><td class="mono iccid">${r.iccid}</td><td>${r.plano||'—'}</td>
+   <td>${badge(r.status)}</td><td class="mono">${r.contrato||'<span style="color:#9aa7b8">—</span>'}</td>
+   <td class="${vcls}">${dot}${fmtDate(r.vigencia)||'—'}</td></tr>`;}).join('');}
+function refreshAll(){refreshKpis();refreshSelects();render();}
+
+/* ---------- init listeners (uma vez) ---------- */
+['#q','#fstatus','#fcontrato','#vde','#vate'].forEach(s=>$(s).addEventListener('input',render));
+document.querySelectorAll('thead th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;
+ if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=1;}document.querySelectorAll('thead .ar').forEach(a=>a.textContent='');
+ th.querySelector('.ar').textContent=sortDir>0?'▲':'▼';render();}));
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;
+ document.querySelectorAll('#quick .chip').forEach(c=>c.classList.remove('on'));
+ if(quickV===v){quickV=null;}else{quickV=v;b.classList.add('on');}render();});
+$('#kpis').addEventListener('click',e=>{const k=e.target.closest('.kpi');if(!k)return;$('#fstatus').value=k.dataset.s;
+ document.querySelectorAll('.kpi').forEach(x=>x.classList.remove('active'));if(k.dataset.s)k.classList.add('active');render();});
+$('#clear').addEventListener('click',()=>{$('#q').value='';$('#fstatus').value='';$('#fcontrato').value='';$('#vde').value='';$('#vate').value='';
+ quickV=null;document.querySelectorAll('#quick .chip').forEach(c=>c.classList.remove('on'));
+ document.querySelectorAll('.kpi').forEach(x=>x.classList.remove('active'));render();});
+$('#csv').addEventListener('click',()=>{const rows=filtered();const head=['Telefone','ICCID','Plano','Status','Contrato','Vigencia'];
+ const lines=[head.join(';')].concat(rows.map(r=>[r.telefone,r.iccid,r.plano,r.status,r.contrato,fmtDate(r.vigencia)].map(x=>'"'+(x||'')+'"').join(';')));
+ const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='linhas_tim_filtradas.csv';a.click();});
+const _rb=$('#refresh');if(_rb)_rb.addEventListener('click',carregar);
+
+/* ---------- carregar do CSV ---------- */
+function setStamp(t,kind){const e=$('#stamp');if(e)e.textContent=t;
+ const p=$('#statuspill');if(p){const map={ok:['#e3f6ee','#0a7d52','● online'],err:['#ffe6ee','#c01f53','● falhou'],load:['#fff3da','#9a6800','● buscando…'],idle:['#eef1f5','#5b6b80','● local']};
+ const m=map[kind]||map.idle;p.style.background=m[0];p.style.color=m[1];p.textContent=m[2];p.title=t;}}
+async function carregar(){
+ if(!CSV_URL){setStamp('dados embutidos (publique o CSV p/ atualização automática)','idle');return;}
+ try{setStamp('atualizando…','load');
+  const res=await fetch(CSV_URL+(CSV_URL.includes('?')?'&':'?')+'_t='+Date.now());
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const novo=mapRows(parseCSV(await res.text()));
+  if(!novo.length)throw new Error('CSV vazio');
+  DADOS=novo;refreshAll();setStamp('atualizado em '+new Date().toLocaleString('pt-BR'),'ok');
+ }catch(e){setStamp('falha ao buscar CSV — usando dados embutidos ('+e.message+')','err');}
+}
+
+/* ---------- start ---------- */
+document.querySelector('thead th[data-k="vigencia"] .ar').textContent='▲';
+refreshAll();
+carregar();
+if(AUTO_REFRESH_MIN>0&&CSV_URL)setInterval(carregar,AUTO_REFRESH_MIN*60000);
+/* re-busca imediata ao voltar p/ a aba ou focar a janela (throttle 20s p/ não martelar) */
+let _ultBusca=0;
+function _recarregaSeFocou(){if(!CSV_URL)return;if(Date.now()-_ultBusca<20000)return;_ultBusca=Date.now();carregar();}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)_recarregaSeFocou();});
+window.addEventListener('focus',_recarregaSeFocou);
+</script>
+</body></html>
